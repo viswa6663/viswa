@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You ❤️</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at center,#0f0c29,#302b63,#24243e);
+    color:white;
+    font-family:"Poppins",sans-serif;
+    overflow:hidden;
+    text-align:center;
+  }
+  h1{font-size:2.5rem;margin-bottom:10px;animation:fadeIn 2s ease;}
+  .line{font-size:1.2rem;width:80%;max-width:600px;margin:5px auto;white-space:pre-wrap;min-height:1.2em;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .heart{
+    position:absolute;bottom:-10px;font-size:24px;animation:float 8s linear infinite;opacity:.8;
+  }
+  @keyframes float{
+    0%{transform:translateY(0) scale(1);opacity:.8;}
+    100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+  }
+  #playButton{
+    margin-top:25px;padding:10px 20px;font-size:1rem;border:none;border-radius:25px;
+    background:linear-gradient(90deg,#ff4b2b,#ff416c);color:white;cursor:pointer;
+    box-shadow:0 0 20px rgba(255,100,150,.6);transition:.2s;
+  }
+  #playButton:hover{transform:scale(1.1);}
+  #finalMessage{
+    position:absolute;bottom:10%;font-size:2rem;color:#ffb6c1;text-shadow:0 0 20px rgba(255,150,200,.7);
+    opacity:0;animation:fadeInMsg 3s ease forwards,heartbeat 1.5s ease-in-out infinite;
+    animation-delay:10s,13s;
+  }
+  @keyframes fadeInMsg{to{opacity:1;}}
+  @keyframes heartbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+
+  /* Hug popup at end */
+  #popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+    z-index: 9999;
+  }
+  #popup.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  #popup h2 {
+    font-size: 2.5rem;
+    color: #ff8fcf;
+    text-shadow: 0 0 25px rgba(255,150,200,.8);
+    margin-bottom: 20px;
+  }
+  #popup img {
+    width: 180px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255,150,200,0.7);
+    animation: pop 2s infinite ease-in-out;
+  }
+  @keyframes pop {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+</style>
+</head>
+<body>
+  <h1>Nanna... 💗</h1>
+
+  <div id="lines">
+    <div class="line" data-text="I never meant to hurt you... it was just a silly moment 💫💞"></div>
+    <div class="line" data-text="But knowing that my words made you feel bad breaks me inside 💔💞"></div>
+    <div class="line" data-text="You're special to me — and I can’t lose this beautiful bond 💖💫"></div>
+    <div class="line" data-text="So, this is me... saying sorry from my heart 💝💞"></div>
+    
+    <div class="line" data-text="You isn’t just my best friend — You'r the heartbeat my world moves to. ❤️"></div>
+    <div class="line" data-text="In your smile, I find the peace I never knew I needed. 🌙"></div>
+    <div class="line" data-text="You are my calm in chaos, my forever kind of friend. 💫"></div>
+    <div class="line" data-text="You are not just my best friend — You are my favorite chapter in life’s story. 📖"></div>
+    <div class="line" data-text="If friendship had a face, it would be your's — gentle, real, and irreplaceable. 🌹"></div>
+  </div>
+
+  <button id="playButton">💖 Click Pannu 💖</button>
+  <audio id="bgMusic">
+    <source src="kutti.mp3" type="audio/mp3">
+  </audio>
+
+  <div id="finalMessage">I’m Sorry 💌</div>
+
+  <!-- Hug popup -->
+  <div id="popup">
+    <h2>YOU AND ME FOREVER 💞</h2>
+    <img src="A&F.gif" alt="Hug GIF">
+  </div>
+
+<script>
+  const colors=['#ff4b2b','#ff6fb7','#ff99cc','#ff66a3','#ff3366'];
+  function createHeart(){
+    const h=document.createElement('div');
+    h.className='heart';h.textContent='❤️';
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=Math.random()*20+20+'px';
+    h.style.color=colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(h);setTimeout(()=>h.remove(),8000);
+  }
+  setInterval(createHeart,400);
+
+  async function typeLines(){
+    const lines=document.querySelectorAll('.line');
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i];
+      const text=line.dataset.text;
+      for(let j=0;j<=text.length;j++){
+        line.textContent=text.slice(0,j);
+        await new Promise(r=>setTimeout(r,50));
+      }
+      await new Promise(r=>setTimeout(r,800));
+
+      // Show hug popup after 9th line
+      if(i===8){
+        showPopup();
+        await new Promise(r=>setTimeout(r,6000)); // show for 6s
+        hidePopup();
+      }
+    }
+  }
+
+  const button=document.getElementById('playButton');
+  const music=document.getElementById('bgMusic');
+  const finalMsg=document.getElementById('finalMessage');
+  const popup=document.getElementById('popup');
+
+  function showPopup(){ popup.classList.add('show'); }
+  function hidePopup(){ popup.classList.remove('show'); }
+
+  button.addEventListener('click',()=>{
+    music.play();
+    button.style.display='none';
+    typeLines().then(()=>{
+      setTimeout(()=>finalMsg.style.opacity='1',1000);
+    });
+  });
+</script>
+</body>
+</html>
